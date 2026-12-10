@@ -1,32 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { auth } from "@/auth";
-import { AuthShell } from "@/components/auth/AuthShell";
-import { LoginForm } from "@/components/auth/LoginForm";
+import { AccountForm } from "@/components/auth/AccountForm";
 
 export const metadata: Metadata = {
   title: "Log in — CodeMaster",
 };
 
-export default async function LoginPage() {
-  const session = await auth();
-  if (session?.user) redirect("/dashboard");
-
+export default function LoginPage() {
   return (
-    <AuthShell
-      title="Welcome back"
-      subtitle="Log in to open your dashboard."
-      footer={
-        <>
-          No account yet?{" "}
-          <Link href="/register" className="font-medium text-brand-700">
-            Create one
-          </Link>
-        </>
-      }
-    >
-      <LoginForm />
-    </AuthShell>
+    <>
+      <p className="eyebrow">Your account</p>
+      <h1>Log in</h1>
+      <p>Log in to open your CodeMaster dashboard.</p>
+      <AccountForm mode="login" />
+      <p>New to CodeMaster? <Link href="/register">Create an account</Link>.</p>
+    </>
   );
 }
